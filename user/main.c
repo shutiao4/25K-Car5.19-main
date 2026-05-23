@@ -20,15 +20,6 @@ uint16_t car_state = 0x0000;// 车辆状态标志位0x0000=运行，0x1000=停止
 uint8_t task_select = 1;// 任务选择变量（1/2/3）
 uint8_t Keynum = 0;// 当前按键编号（1/2/3/4，0=无按键动作）
 static uint8_t oled_disp_counter = 0;// OLED刷新计数器，每10个节拍刷新一次
-/* ==================== 定时器辅助（用于定时直行等） ==================== */
-/*
- * 使用方法（以定时直行1.5秒为例）：
- *   case MY_STATE:
- *       Car_Go_Straight_To_Target(40, 0.0f);
- *       if(!timer_active) Timer_Start(1500);  
- *       if(Timer_Check()) {now_state = MY_NEXT_STATE;}
- *       break;
- */
 static uint16_t task_timer = 0;       // 定时计数器（单位：20ms）
 static uint8_t  timer_active = 0;     // 定时器是否激活
 // 启动定时器，ms 按20ms对齐向上取整
